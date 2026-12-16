@@ -33,6 +33,24 @@ def inicializar_banco():
         conexao.close()
 
 
+def criar_tarefa(titulo, descricao):
+    """Cadastra uma nova tarefa no banco de dados."""
+    if not titulo or not titulo.strip():
+        raise ValueError("O titulo da tarefa e obrigatorio.")
+
+    conexao = conectar()
+
+    try:
+        cursor = conexao.execute(
+            "INSERT INTO tarefas (titulo, descricao) VALUES (?, ?)",
+            (titulo.strip(), descricao)
+        )
+        conexao.commit()
+        return cursor.lastrowid
+    finally:
+        conexao.close()
+
+
 if __name__ == "__main__":
     inicializar_banco()
     print("Banco de dados criado com sucesso!")

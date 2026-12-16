@@ -1,21 +1,28 @@
 
-from flask import Flask
+from flask import Flask, render_template, request, redirect, url_for
+from src.models import inicializar_banco, criar_tarefa
 
-# Inicializa a aplicacao Flask
 app = Flask(__name__)
 
 
-# Rota principal do sistema
 @app.route("/")
 def index():
-    return """
-    <h1>TechFlow - Gerenciamento Agil de Tarefas</h1>
-    <h2>Sistema funcionando com sucesso!</h2>
-    <p>Desenvolvido por Moises Silva Almeida.</p>
-    <p>TechFlow Solutions - Engenharia de Software.</p>
-    """
+    return render_template("index.html")
 
 
-# Executa o servidor local
+@app.route("/tarefas", methods=["POST"])
+def cadastrar():
+    titulo = request.form.get("titulo", "")
+    descricao = request.form.get("descricao", "")
+
+    try:
+        criar_tarefa(titulo, descricao)
+    except ValueError as erro:
+        return str(erro), 400
+
+    return redirect(url_for("index", sucesso=1))
+
+
 if __name__ == "__main__":
+    inicializar_banco()
     app.run(debug=True)

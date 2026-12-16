@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFlow - Gerenciamento de Tarefas</title>
+</head>
+<body>
+
+    <h1>TechFlow - Gerenciamento Ágil de Tarefas</h1>
+    <p>TechFlow Solutions</p>
+
+    <hr>
+
+    <h2>Cadastrar nova tarefa</h2>
+
+    {% if request.args.get('sucesso') %}
+        <p style="color: green;">
+            Tarefa cadastrada com sucesso!
+        </p>
+    {% endif %}
+
+    <form action="{{ url_for('cadastrar') }}" method="POST">
+
+        <label for="titulo">Título da tarefa:</label>
+        <br>
+        <input type="text" id="titulo" name="titulo" required>
+
+        <br><br>
+
+        <label for="descricao">Descrição:</label>
+        <br>
+        <textarea id="descricao" name="descricao" rows="5"></textarea>
+
+        <br><br>
+
+        <button type="submit">Cadastrar tarefa</button>
+
+    </form>
+
+    <hr>
+
+    <footer>
+        Desenvolvido por Moises Silva Almeida.
+    </footer>
+
+</body>
+</html>
