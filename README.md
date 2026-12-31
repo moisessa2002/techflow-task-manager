@@ -63,3 +63,26 @@ Curso: Análise e Desenvolvimento de Sistemas.
 ## Status do projeto
 
 Em desenvolvimento.
+
+## Segurança e qualidade de software
+
+O projeto TechFlow utiliza boas práticas de engenharia de software para garantir a qualidade e a segurança do código.
+
+### Resultados das verificações
+
+- Pytest: 8 testes aprovados.
+- Taxa de aprovação: 100%.
+- Flake8: nenhuma irregularidade identificada.
+- CodeQL: 4 alertas identificados e corrigidos.
+- Code scanning: nenhum alerta aberto após as correções.
+
+### Proteção da branch principal
+
+A branch `main` possui regras de proteção:
+
+- Utilização de Pull Requests para integração de alterações.
+- Aprovação obrigatória dos testes automatizados.
+- Resolução das conversas antes do merge.
+- Proteção contra exclusão e force push.
+
+Essas práticas contribuem para a segurança, rastreabilidade e manutenção do sistema.
