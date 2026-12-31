@@ -27,8 +27,8 @@ def cadastrar():
 
     try:
         criar_tarefa(titulo, descricao)
-    except ValueError as erro:
-        return str(erro), 400
+    except ValueError:
+        return "Dados invalidos para cadastro da tarefa.", 400
 
     return redirect(url_for("index", sucesso=1))
 
@@ -52,8 +52,8 @@ def editar(id_tarefa):
                 descricao,
                 status
             )
-        except ValueError as erro:
-            return str(erro), 400
+        except ValueError:
+            return "Dados invalidos para atualizar a tarefa.", 400
 
         if not atualizado:
             return "Tarefa nao encontrada.", 404
@@ -75,4 +75,4 @@ def excluir(id_tarefa):
 
 if __name__ == "__main__":
     inicializar_banco()
-    app.run(debug=True)
+    app.run(debug=False)
