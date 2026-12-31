@@ -1,0 +1,108 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Página-1" id="jKrUNkGq9UZccuRGhfED">
+    <mxGraphModel dx="1479" dy="731" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="titulo" parent="1" style="text;html=1;fontSize=24;fontStyle=1;align=center;" value="TechFlow - Diagrama de Sequência UML" vertex="1">
+          <mxGeometry height="40" width="900" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitulo" parent="1" style="text;html=1;fontSize=16;align=center;" value="Processo de cadastro de tarefas" vertex="1">
+          <mxGeometry height="30" width="900" x="40" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="usuario" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fontSize=14;" value="Usuário" vertex="1">
+          <mxGeometry height="70" width="40" x="85" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="interface" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#172554;fontStyle=1;fontSize=14;" value="Interface HTML" vertex="1">
+          <mxGeometry height="50" width="150" x="260" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="flask" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#172554;fontStyle=1;fontSize=14;" value="Servidor Flask" vertex="1">
+          <mxGeometry height="50" width="150" x="490" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#172554;fontStyle=1;fontSize=14;" value="Banco SQLite" vertex="1">
+          <mxGeometry height="50" width="150" x="720" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="linha1" edge="1" parent="1" style="endArrow=none;dashed=1;strokeWidth=1.5;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="105" y="195" as="sourcePoint" />
+            <mxPoint x="105" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="linha2" edge="1" parent="1" style="endArrow=none;dashed=1;strokeWidth=1.5;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="335" y="170" as="sourcePoint" />
+            <mxPoint x="335" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="linha3" edge="1" parent="1" style="endArrow=none;dashed=1;strokeWidth=1.5;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="565" y="170" as="sourcePoint" />
+            <mxPoint x="565" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="linha4" edge="1" parent="1" style="endArrow=none;dashed=1;strokeWidth=1.5;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="795" y="170" as="sourcePoint" />
+            <mxPoint x="795" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m1" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;fontSize=12;" value="1. Preenche título e descrição">
+          <mxGeometry relative="1" y="10" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="105" y="240" as="sourcePoint" />
+            <mxPoint x="335" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m2" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;fontSize=12;" value="2. Envia formulário (POST)">
+          <mxGeometry relative="1" y="10" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="335" y="300" as="sourcePoint" />
+            <mxPoint x="565" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="validacao" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;fontSize=12;" value="3. Valida os dados">
+          <mxGeometry relative="1" y="60" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="650" y="335" />
+              <mxPoint x="650" y="365" />
+            </Array>
+            <mxPoint x="565" y="335" as="sourcePoint" />
+            <mxPoint x="565" y="365" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m3" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;fontSize=12;" value="4. Insere tarefa no banco">
+          <mxGeometry relative="1" y="10" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="565" y="410" as="sourcePoint" />
+            <mxPoint x="795" y="410" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m4" edge="1" parent="1" style="endArrow=open;endFill=0;dashed=1;html=1;fontSize=12;" value="5. Confirma gravação">
+          <mxGeometry relative="1" y="-15" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="795" y="465" as="sourcePoint" />
+            <mxPoint x="565" y="465" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m5" edge="1" parent="1" style="endArrow=open;endFill=0;dashed=1;html=1;fontSize=12;" value="6. Redireciona para o Kanban">
+          <mxGeometry relative="1" y="-10" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="565" y="520" as="sourcePoint" />
+            <mxPoint x="335" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m6" edge="1" parent="1" style="endArrow=open;endFill=0;dashed=1;html=1;fontSize=12;" value="7. Exibe tarefa e mensagem de sucesso">
+          <mxGeometry relative="1" y="-15" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="335" y="585" as="sourcePoint" />
+            <mxPoint x="105" y="585" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rodape" parent="1" style="text;html=1;align=center;fontSize=13;" value="Desenvolvido por Moises Silva Almeida - Engenharia de Software" vertex="1">
+          <mxGeometry height="30" width="900" x="40" y="690" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
