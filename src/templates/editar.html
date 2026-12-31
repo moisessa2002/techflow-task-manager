@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>TechFlow - Editar tarefa</title>
+</head>
+<body>
+
+    <h1>TechFlow - Editar tarefa</h1>
+    <p>TechFlow Solutions</p>
+
+    <hr>
+
+    <form action="{{ url_for('editar', id_tarefa=tarefa.id) }}" method="POST">
+
+        <label for="titulo">Título da tarefa:</label>
+        <br>
+        <input type="text" id="titulo" name="titulo"
+               value="{{ tarefa.titulo }}" required>
+
+        <br><br>
+
+        <label for="descricao">Descrição:</label>
+        <br>
+        <textarea id="descricao" name="descricao" rows="5">{{ tarefa.descricao }}</textarea>
+
+        <br><br>
+
+        <label for="status">Status:</label>
+        <br>
+
+        <select id="status" name="status">
+
+            <option value="A Fazer"
+                {% if tarefa.status == 'A Fazer' %}selected{% endif %}>
+                A Fazer
+            </option>
+
+            <option value="Em Progresso"
+                {% if tarefa.status == 'Em Progresso' %}selected{% endif %}>
+                Em Progresso
+            </option>
+
+            <option value="Concluido"
+                {% if tarefa.status == 'Concluido' %}selected{% endif %}>
+                Concluído
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <button type="submit">Salvar alterações</button>
+
+        <a href="{{ url_for('index') }}">Cancelar</a>
+
+    </form>
+
+    <hr>
+
+    <footer>
+        Desenvolvido por Moises Silva Almeida.
+    </footer>
+
+</body>
+</html>

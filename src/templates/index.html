@@ -1,14 +1,17 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TechFlow - Gerenciamento de Tarefas</title>
 </head>
+
 <body>
 
     <h1>TechFlow - Gerenciamento Ágil de Tarefas</h1>
+
     <p>TechFlow Solutions</p>
 
     <hr>
@@ -17,7 +20,7 @@
 
     {% if request.args.get('sucesso') %}
         <p style="color: green;">
-            Tarefa cadastrada com sucesso!
+            Operação realizada com sucesso!
         </p>
     {% endif %}
 
@@ -41,9 +44,60 @@
 
     <hr>
 
+    <h2>Tarefas cadastradas</h2>
+
+    {% if tarefas %}
+
+        <table border="1" cellpadding="10">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Descrição</th>
+                    <th>Status</th>
+                    <th>Data de criação</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for tarefa in tarefas %}
+
+                    <tr>
+                        <td>{{ tarefa.id }}</td>
+                        <td>{{ tarefa.titulo }}</td>
+                        <td>{{ tarefa.descricao }}</td>
+                        <td>{{ tarefa.status }}</td>
+                        <td>{{ tarefa.data_criacao }}</td>
+
+                        <td>
+                            <a href="{{ url_for('editar', id_tarefa=tarefa.id) }}">
+                                Editar
+                            </a>
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    {% else %}
+
+        <p>Nenhuma tarefa cadastrada.</p>
+
+    {% endif %}
+
+    <hr>
+
     <footer>
         Desenvolvido por Moises Silva Almeida.
     </footer>
 
 </body>
+
 </html>
