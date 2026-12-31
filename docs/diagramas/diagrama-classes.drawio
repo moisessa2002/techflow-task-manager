@@ -1,0 +1,47 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Casos de Uso" id="0">
+    <mxGraphModel dx="1479" dy="731" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="titulo" parent="1" style="text;html=1;fontSize=25;fontStyle=1;align=center;" value="TechFlow - Diagrama de Classes UML" vertex="1">
+          <mxGeometry height="45" width="1000" x="50" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="tarefa" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#172554;fontSize=15;align=left;verticalAlign=top;spacing=12;" value="&lt;div style=&#39;text-align:center&#39;&gt;«entidade conceitual»&lt;br&gt;&lt;b&gt;Tarefa&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;id: Integer&lt;br&gt;titulo: String&lt;br&gt;descricao: String&lt;br&gt;status: StatusTarefa&lt;br&gt;prioridade: Prioridade&lt;br&gt;data_criacao: DateTime" vertex="1">
+          <mxGeometry height="250" width="330" x="385" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="status" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#533f00;fontSize=15;align=left;verticalAlign=top;spacing=12;" value="&lt;div style=&#39;text-align:center&#39;&gt;«enumeration»&lt;br&gt;&lt;b&gt;StatusTarefa&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;A Fazer&lt;br&gt;Em Progresso&lt;br&gt;Concluido" vertex="1">
+          <mxGeometry height="150" width="240" x="65" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="prioridade" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#533f00;fontSize=15;align=left;verticalAlign=top;spacing=12;" value="&lt;div style=&#39;text-align:center&#39;&gt;«enumeration»&lt;br&gt;&lt;b&gt;Prioridade&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;Baixa&lt;br&gt;Média&lt;br&gt;Alta" vertex="1">
+          <mxGeometry height="150" width="240" x="795" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="app" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#39234d;fontSize=15;align=left;verticalAlign=top;spacing=12;" value="&lt;div style=&#39;text-align:center&#39;&gt;«module»&lt;br&gt;&lt;b&gt;app.py - Flask&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;index()&lt;br&gt;cadastrar()&lt;br&gt;editar(id_tarefa)&lt;br&gt;excluir(id_tarefa)" vertex="1">
+          <mxGeometry height="195" width="350" x="64" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="models" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#173b20;fontSize=14;align=left;verticalAlign=top;spacing=12;" value="&lt;div style=&#39;text-align:center&#39;&gt;«module»&lt;br&gt;&lt;b&gt;models.py - Persistência&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;conectar()&lt;br&gt;inicializar_banco()&lt;br&gt;criar_tarefa(titulo, descricao, prioridade)&lt;br&gt;listar_tarefas()&lt;br&gt;buscar_tarefa(id_tarefa)&lt;br&gt;atualizar_tarefa(id_tarefa, titulo, descricao, status, prioridade)&lt;br&gt;excluir_tarefa(id_tarefa)" vertex="1">
+          <mxGeometry height="255" width="500" x="535" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="tarefa" style="endArrow=open;endFill=0;dashed=1;html=1;strokeWidth=1.5;" target="status">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="tarefa" style="endArrow=open;endFill=0;dashed=1;html=1;strokeWidth=1.5;" target="prioridade">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="app" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;dashed=1;html=1;fontSize=13;" target="models" value="Utiliza">
+          <mxGeometry relative="1" x="-0.2667" y="13" as="geometry">
+            <mxPoint y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="models" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;dashed=1;html=1;fontSize=13;" target="tarefa" value="Manipula">
+          <mxGeometry relative="1" x="-0.0156" y="-12" as="geometry">
+            <mxPoint x="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rodape" parent="1" style="text;html=1;fontSize=13;align=center;" value="Moises Silva Almeida - Engenharia de Software - UNIFECAF" vertex="1">
+          <mxGeometry height="30" width="1000" x="50" y="750" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
