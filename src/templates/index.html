@@ -92,6 +92,14 @@
                     placeholder="Descreva a atividade"
                 ></textarea>
 
+                <label for="prioridade">Prioridade</label>
+
+                <select id="prioridade" name="prioridade" required>
+                    <option value="Baixa">Baixa</option>
+                    <option value="Média" selected>Média</option>
+                    <option value="Alta">Alta</option>
+                </select>
+
                 <button type="submit" class="btn-cadastrar">
                     + Cadastrar tarefa
                 </button>
@@ -119,6 +127,26 @@
                         <article class="tarefa">
 
                             <h4>#{{ tarefa.id }} - {{ tarefa.titulo }}</h4>
+
+                            {% if tarefa.prioridade == 'Alta' %}
+
+                                <span class="prioridade prioridade-alta">
+                                    ● Prioridade Alta
+                                </span>
+
+                            {% elif tarefa.prioridade == 'Média' %}
+
+                                <span class="prioridade prioridade-media">
+                                    ● Prioridade Média
+                                </span>
+
+                            {% else %}
+
+                                <span class="prioridade prioridade-baixa">
+                                    ● Prioridade Baixa
+                                </span>
+
+                            {% endif %}
 
                             <p>{{ tarefa.descricao or 'Sem descrição.' }}</p>
 

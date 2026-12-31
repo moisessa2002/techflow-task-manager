@@ -24,9 +24,10 @@ def index():
 def cadastrar():
     titulo = request.form.get("titulo", "")
     descricao = request.form.get("descricao", "")
+    prioridade = request.form.get("prioridade", "Média")
 
     try:
-        criar_tarefa(titulo, descricao)
+        criar_tarefa(titulo, descricao, prioridade)
     except ValueError:
         return "Dados invalidos para cadastro da tarefa.", 400
 
@@ -44,13 +45,17 @@ def editar(id_tarefa):
         titulo = request.form.get("titulo", "")
         descricao = request.form.get("descricao", "")
         status = request.form.get("status", "")
+        prioridade = request.form.get(
+            "prioridade", tarefa["prioridade"]
+        )
 
         try:
             atualizado = atualizar_tarefa(
                 id_tarefa,
                 titulo,
                 descricao,
-                status
+                status,
+                prioridade
             )
         except ValueError:
             return "Dados invalidos para atualizar a tarefa.", 400

@@ -1,3 +1,4 @@
+
 import sqlite3
 
 import pytest
@@ -93,3 +94,80 @@ def test_pagina_inicial():
 
         assert resposta.status_code == 200
         assert b"TechFlow" in resposta.data
+
+
+# Testes da mudanca de escopo: prioridade das tarefas.
+
+def test_criar_tarefa_prioridade_alta():
+    id_tarefa = models.criar_tarefa(
+        "Entrega urgente", "Resolver atraso", "Alta"
+    )
+
+    tarefa = models.buscar_tarefa(id_tarefa)
+
+    assert tarefa["prioridade"] == "Alta"
+
+
+def test_prioridade_padrao():
+    id_tarefa = models.criar_tarefa("Teste", "Descrição")
+
+    tarefa = models.buscar_tarefa(id_tarefa)
+
+    assert tarefa["prioridade"] == "Média"
+
+
+def test_atualizar_prioridade():
+    id_tarefa = models.criar_tarefa(
+        "Teste", "Descrição", "Baixa"
+    )
+
+    models.atualizar_tarefa(
+        id_tarefa,
+        "Teste",
+        "Descrição",
+        "A Fazer",
+        "Alta"
+    )
+
+    tarefa = models.buscar_tarefa(id_tarefa)
+
+    assert tarefa["prioridade"] == "Alta"
+
+
+def test_prioridade_invalida():
+    with pytest.raises(ValueError):
+        models.criar_tarefa(
+            "Teste", "Descrição", "Invalida"
+        )
+
+
+def test_ordem_das_prioridades():
+    models.criar_tarefa("Tarefa baixa", "Teste", "Baixa")
+    models.criar_tarefa("Tarefa alta", "Teste", "Alta")
+    models.criar_tarefa("Tarefa media", "Teste", "Média")
+
+    tarefas = models.listar_tarefas()
+
+    prioridades = [tarefa["prioridade"] for tarefa in tarefas]
+
+    assert prioridades == ["Alta", "Média", "Baixa"]
+
+
+def test_cadastro_web_com_prioridade():
+    with app.test_client() as cliente:
+        resposta = cliente.post(
+            "/tarefas",
+            data={
+                "titulo": "Entrega urgente",
+                "descricao": "Resolver atraso",
+                "prioridade": "Alta"
+            },
+            follow_redirects=True
+        )
+
+        assert resposta.status_code == 200
+
+    tarefas = models.listar_tarefas()
+
+    assert len(tarefas) == 1
+    assert tarefas[0]["prioridade"] == "Alta"
