@@ -3,64 +3,225 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TechFlow - Editar tarefa</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #111827;
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: #1e293b;
+            padding: 25px 30px;
+            border-bottom: 1px solid #334155;
+        }
+
+        header h1 {
+            color: #60a5fa;
+            margin: 0 0 8px;
+            font-size: 28px;
+        }
+
+        header p {
+            color: #94a3b8;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 40px auto;
+            flex: 1;
+        }
+
+        .card {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .subtitulo {
+            color: #94a3b8;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 22px;
+            background-color: #111827;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            color: #f8fafc;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #60a5fa;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .acoes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 5px;
+        }
+
+        .btn-salvar {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-salvar:hover {
+            background-color: #1d4ed8;
+        }
+
+        .btn-cancelar {
+            background-color: #475569;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .btn-cancelar:hover {
+            background-color: #64748b;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>TechFlow - Editar tarefa</h1>
-    <p>TechFlow Solutions</p>
+    <header>
+        <h1>TechFlow</h1>
+        <p>Gerenciamento Ágil de Tarefas | TechFlow Solutions</p>
+    </header>
 
-    <hr>
+    <main class="container">
 
-    <form action="{{ url_for('editar', id_tarefa=tarefa.id) }}" method="POST">
+        <section class="card">
 
-        <label for="titulo">Título da tarefa:</label>
-        <br>
-        <input type="text" id="titulo" name="titulo"
-               value="{{ tarefa.titulo }}" required>
+            <h2>Editar tarefa #{{ tarefa.id }}</h2>
 
-        <br><br>
+            <p class="subtitulo">
+                Atualize as informações e o status da tarefa.
+            </p>
 
-        <label for="descricao">Descrição:</label>
-        <br>
-        <textarea id="descricao" name="descricao" rows="5">{{ tarefa.descricao }}</textarea>
+            <form action="{{ url_for('editar', id_tarefa=tarefa.id) }}"
+                  method="POST">
 
-        <br><br>
+                <label for="titulo">Título da tarefa</label>
 
-        <label for="status">Status:</label>
-        <br>
+                <input type="text"
+                       id="titulo"
+                       name="titulo"
+                       value="{{ tarefa.titulo }}"
+                       required>
 
-        <select id="status" name="status">
+                <label for="descricao">Descrição</label>
 
-            <option value="A Fazer"
-                {% if tarefa.status == 'A Fazer' %}selected{% endif %}>
-                A Fazer
-            </option>
+                <textarea id="descricao"
+                          name="descricao"
+                          rows="5">{{ tarefa.descricao }}</textarea>
 
-            <option value="Em Progresso"
-                {% if tarefa.status == 'Em Progresso' %}selected{% endif %}>
-                Em Progresso
-            </option>
+                <label for="status">Status</label>
 
-            <option value="Concluido"
-                {% if tarefa.status == 'Concluido' %}selected{% endif %}>
-                Concluído
-            </option>
+                <select id="status" name="status">
 
-        </select>
+                    <option value="A Fazer"
+                        {% if tarefa.status == 'A Fazer' %}selected{% endif %}>
+                        A Fazer
+                    </option>
 
-        <br><br>
+                    <option value="Em Progresso"
+                        {% if tarefa.status == 'Em Progresso' %}selected{% endif %}>
+                        Em Progresso
+                    </option>
 
-        <button type="submit">Salvar alterações</button>
+                    <option value="Concluido"
+                        {% if tarefa.status == 'Concluido' %}selected{% endif %}>
+                        Concluído
+                    </option>
 
-        <a href="{{ url_for('index') }}">Cancelar</a>
+                </select>
 
-    </form>
+                <div class="acoes">
 
-    <hr>
+                    <button type="submit" class="btn-salvar">
+                        Salvar alterações
+                    </button>
+
+                    <a href="{{ url_for('index') }}"
+                       class="btn-cancelar">
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
 
     <footer>
         Desenvolvido por Moises Silva Almeida.
+        <br>
+        TechFlow Solutions - Engenharia de Software
     </footer>
 
 </body>
