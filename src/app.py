@@ -1,12 +1,15 @@
 
 from flask import Flask, render_template, request, redirect, url_for
+
 from src.models import (
     inicializar_banco,
     criar_tarefa,
     listar_tarefas,
     buscar_tarefa,
-    atualizar_tarefa
+    atualizar_tarefa,
+    excluir_tarefa
 )
+
 
 app = Flask(__name__)
 
@@ -43,16 +46,31 @@ def editar(id_tarefa):
         status = request.form.get("status", "")
 
         try:
-            if not atualizar_tarefa(
-                id_tarefa, titulo, descricao, status
-            ):
-                return "Tarefa nao encontrada.", 404
+            atualizado = atualizar_tarefa(
+                id_tarefa,
+                titulo,
+                descricao,
+                status
+            )
         except ValueError as erro:
             return str(erro), 400
+
+        if not atualizado:
+            return "Tarefa nao encontrada.", 404
 
         return redirect(url_for("index", atualizado=1))
 
     return render_template("editar.html", tarefa=tarefa)
+
+
+@app.route("/tarefas/<int:id_tarefa>/excluir", methods=["POST"])
+def excluir(id_tarefa):
+    excluido = excluir_tarefa(id_tarefa)
+
+    if not excluido:
+        return "Tarefa nao encontrada.", 404
+
+    return redirect(url_for("index", excluido=1))
 
 
 if __name__ == "__main__":

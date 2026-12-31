@@ -20,7 +20,19 @@
 
     {% if request.args.get('sucesso') %}
         <p style="color: green;">
-            Operação realizada com sucesso!
+            Tarefa cadastrada com sucesso!
+        </p>
+    {% endif %}
+
+    {% if request.args.get('atualizado') %}
+        <p style="color: green;">
+            Tarefa atualizada com sucesso!
+        </p>
+    {% endif %}
+
+    {% if request.args.get('excluido') %}
+        <p style="color: green;">
+            Tarefa excluída com sucesso!
         </p>
     {% endif %}
 
@@ -76,6 +88,20 @@
                             <a href="{{ url_for('editar', id_tarefa=tarefa.id) }}">
                                 Editar
                             </a>
+
+                            |
+
+                            <form
+                                action="{{ url_for('excluir', id_tarefa=tarefa.id) }}"
+                                method="POST"
+                                style="display: inline;"
+                                onsubmit="return confirm('Tem certeza que deseja excluir esta tarefa?');"
+                            >
+                                <button type="submit" style="color: red;">
+                                    Excluir
+                                </button>
+                            </form>
+
                         </td>
 
                     </tr>

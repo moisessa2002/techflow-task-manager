@@ -2,19 +2,19 @@
 import sqlite3
 from pathlib import Path
 
-# Define o caminho do banco de dados
-DATABASE = Path(__file__).resolve().parent.parent / "techflow.db"
+
+BANCO = Path(__file__).resolve().parent.parent / "techflow.db"
 
 
 def conectar():
     """Cria uma conexao com o banco de dados."""
-    conexao = sqlite3.connect(DATABASE)
+    conexao = sqlite3.connect(BANCO)
     conexao.row_factory = sqlite3.Row
     return conexao
 
 
 def inicializar_banco():
-    """Cria a tabela de tarefas caso ainda nao exista."""
+    """Cria a tabela de tarefas."""
     conexao = conectar()
 
     try:
@@ -34,7 +34,7 @@ def inicializar_banco():
 
 
 def criar_tarefa(titulo, descricao):
-    """Cadastra uma nova tarefa no banco de dados."""
+    """Cadastra uma nova tarefa."""
     if not titulo or not titulo.strip():
         raise ValueError("O titulo da tarefa e obrigatorio.")
 
@@ -48,7 +48,7 @@ def criar_tarefa(titulo, descricao):
         conexao.commit()
         return cursor.lastrowid
     finally:
-        conexao.close()        
+        conexao.close()
 
 
 def listar_tarefas():
@@ -78,7 +78,7 @@ def buscar_tarefa(id_tarefa):
 
 
 def atualizar_tarefa(id_tarefa, titulo, descricao, status):
-    """Atualiza os dados de uma tarefa cadastrada."""
+    """Atualiza os dados de uma tarefa."""
     if not titulo or not titulo.strip():
         raise ValueError("O titulo da tarefa e obrigatorio.")
 
@@ -102,6 +102,22 @@ def atualizar_tarefa(id_tarefa, titulo, descricao, status):
         return cursor.rowcount > 0
     finally:
         conexao.close()
+
+
+def excluir_tarefa(id_tarefa):
+    """Exclui uma tarefa pelo ID."""
+    conexao = conectar()
+
+    try:
+        cursor = conexao.execute(
+            "DELETE FROM tarefas WHERE id = ?",
+            (id_tarefa,)
+        )
+        conexao.commit()
+        return cursor.rowcount > 0
+    finally:
+        conexao.close()
+
 
 if __name__ == "__main__":
     inicializar_banco()
