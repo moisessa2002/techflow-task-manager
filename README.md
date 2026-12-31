@@ -4,62 +4,96 @@
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
 ![Flask](https://img.shields.io/badge/Flask-Web-black)
 ![SQLite](https://img.shields.io/badge/SQLite-Database-blue)
-![Testes](https://img.shields.io/badge/Testes-8%20aprovados-brightgreen)
+![Testes](https://img.shields.io/badge/Testes-14%20aprovados-brightgreen)
 ![Flake8](https://img.shields.io/badge/Flake8-Aprovado-brightgreen)
-![CodeQL](https://img.shields.io/badge/CodeQL-0%20alertas%20abertos-brightgreen)
-![Versão](https://img.shields.io/badge/Versão-v1.0.0-blue)
-![Status](https://img.shields.io/badge/Status-Funcional-brightgreen)
 ![CI](https://github.com/moisessa2002/techflow-task-manager/actions/workflows/ci.yml/badge.svg)
+![Status](https://img.shields.io/badge/Status-Funcional-brightgreen)
 
-## Sobre o projeto
+## 1. Sobre o projeto
 
-O TechFlow é um sistema web de gerenciamento ágil de tarefas desenvolvido para a empresa fictícia TechFlow Solutions, uma startup do setor de logística.
+O TechFlow é um sistema web de gerenciamento ágil de tarefas desenvolvido pela empresa fictícia TechFlow Solutions para uma startup de logística.
 
-O sistema tem como objetivo organizar atividades, acompanhar o fluxo de trabalho, priorizar tarefas e melhorar a produtividade da equipe.
+Seu objetivo é organizar atividades, acompanhar o fluxo de trabalho, priorizar tarefas críticas e melhorar a produtividade da equipe.
 
-O projeto foi desenvolvido como atividade acadêmica da disciplina de Engenharia de Software do curso de Análise e Desenvolvimento de Sistemas.
+O projeto foi desenvolvido como atividade acadêmica da disciplina de Engenharia de Software.
 
-## Objetivos
+## 2. Objetivos
 
 - Aplicar conceitos de Engenharia de Software.
 - Utilizar metodologias ágeis.
-- Gerenciar tarefas por meio de um quadro Kanban.
 - Implementar um sistema web funcional.
-- Utilizar controle de versão com Git e GitHub.
+- Organizar atividades utilizando Kanban.
+- Aplicar controle de versão com Git e GitHub.
 - Implementar testes automatizados e integração contínua.
-- Aplicar boas práticas de segurança e qualidade de software.
+- Aplicar boas práticas de segurança e qualidade.
+- Gerenciar mudanças de escopo.
 
-## Funcionalidades implementadas
+## 3. Escopo inicial
+
+O escopo inicial contemplava:
 
 - Cadastro de tarefas.
-- Consulta e listagem de tarefas.
+- Consulta de tarefas.
 - Edição de tarefas.
 - Exclusão de tarefas.
 - Atualização do status das tarefas.
 - Visualização das atividades em um quadro Kanban.
-- Dashboard com indicadores de acompanhamento.
-- Armazenamento de informações em banco de dados SQLite.
-- Validação dos dados das tarefas.
 
-## Metodologia ágil
+## 4. Mudança de escopo
 
-O projeto utiliza a metodologia Kanban, com o GitHub Projects para organizar e acompanhar as atividades.
+Durante a simulação do desenvolvimento, o cliente solicitou uma funcionalidade adicional para identificar tarefas críticas e melhorar a organização das atividades logísticas.
 
-O fluxo de trabalho é dividido em três colunas:
+A solicitação foi registrada na Issue #18 e adicionada ao quadro Kanban do GitHub Projects.
 
-| Coluna | Descrição |
+### Nova funcionalidade
+
+Implementação de três níveis de prioridade:
+
+| Prioridade | Descrição |
 |---|---|
-| A Fazer | Atividades aguardando desenvolvimento |
-| Em Progresso | Atividades em desenvolvimento |
-| Concluído | Atividades finalizadas |
+| Alta | Atividades urgentes e críticas |
+| Média | Atividades de importância normal |
+| Baixa | Atividades menos urgentes |
 
-O planejamento também foi organizado em três sprints:
+### Justificativa
 
-- Sprint 1: Planejamento e configuração.
-- Sprint 2: Desenvolvimento do sistema.
-- Sprint 3: Qualidade e documentação.
+A classificação por prioridade facilita a identificação de tarefas urgentes, auxilia na tomada de decisões e melhora o gerenciamento das atividades da startup de logística.
 
-## Tecnologias utilizadas
+### Alterações realizadas
+
+- Inclusão do campo prioridade no banco SQLite.
+- Atualização do banco sem excluir os registros existentes.
+- Inclusão da prioridade no formulário de cadastro.
+- Inclusão da prioridade na página de edição.
+- Exibição de indicadores coloridos no Kanban.
+- Ordenação das tarefas por prioridade.
+- Implementação de seis novos testes automatizados.
+
+A mudança foi desenvolvida na branch `feat/prioridade-tarefas`, utilizando o fluxo de controle de versões e integração contínua.
+
+[Consultar Issue #18](https://github.com/moisessa2002/techflow-task-manager/issues/18)
+
+## 5. Metodologia ágil
+
+O projeto utiliza a metodologia Kanban, aplicando os conceitos de organização visual, acompanhamento das atividades e adaptação às mudanças.
+
+O GitHub Projects possui três colunas:
+
+- Todo: A Fazer.
+- In Progress: Em Progresso.
+- Done: Concluído.
+
+O planejamento inicial foi organizado em três etapas:
+
+- Planejamento e configuração.
+- Desenvolvimento do sistema.
+- Qualidade e documentação.
+
+Posteriormente, foi adicionada a tarefa de mudança de escopo.
+
+[Acessar quadro Kanban](https://github.com/users/moisessa2002/projects/1/views/1)
+
+## 6. Tecnologias utilizadas
 
 | Tecnologia | Finalidade |
 |---|---|
@@ -67,165 +101,163 @@ O planejamento também foi organizado em três sprints:
 | Flask | Framework web |
 | SQLite | Banco de dados |
 | HTML5 | Estrutura da interface |
-| CSS3 | Estilização da interface |
-| JavaScript | Interatividade |
+| CSS3 | Estilização |
+| JavaScript | Confirmação de exclusão |
 | Pytest | Testes automatizados |
-| Flake8 | Análise de qualidade do código |
+| Flake8 | Análise estática do código |
 | CodeQL | Análise de segurança |
 | Git e GitHub | Controle de versão |
 | GitHub Actions | Integração contínua |
 | GitHub Projects | Gerenciamento ágil |
 
-## Arquitetura do sistema
+## 7. Arquitetura do sistema
 
 O sistema está organizado em três camadas:
 
-- Apresentação: interface web e quadro Kanban.
-- Aplicação: processamento das requisições e regras de negócio.
-- Persistência: armazenamento das tarefas no SQLite.
+- Apresentação: HTML, CSS e templates Jinja2.
+- Aplicação: servidor Flask e rotas HTTP.
+- Persistência: funções Python e banco de dados SQLite.
 
-## Documentação UML
+## 8. Estrutura do projeto
 
-O projeto possui documentação dos seguintes diagramas:
+```text
+techflow-task-manager/
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   └── workflows/
+├── docs/
+│   └── diagramas/
+├── src/
+│   ├── static/
+│   │   └── style.css
+│   ├── templates/
+│   │   ├── index.html
+│   │   └── editar.html
+│   ├── app.py
+│   └── models.py
+├── tests/
+│   └── test_models.py
+├── README.md
+├── CHANGELOG.md
+├── requirements.txt
+└── .gitignore
+```
 
-- Diagrama de Casos de Uso.
-- Diagrama de Sequência.
-- Diagrama de Componentes.
+## 9. Instalação e execução
 
-Os arquivos estão disponíveis na pasta [docs](./docs).
+### Clonar o repositório
 
-## Instalação e execução
-
-### 1. Clonar o repositório
-
-```bash
+```powershell
 git clone https://github.com/moisessa2002/techflow-task-manager.git
 cd techflow-task-manager
 ```
 
-### 2. Criar o ambiente virtual
-
-```bash
-python -m venv .venv
-```
-
-### 3. Ativar o ambiente virtual no Windows
+### Criar o ambiente virtual
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
+py -3.12 -m venv .venv
 ```
 
-### 4. Instalar as dependências
+### Instalar as dependências
 
-```bash
-python -m pip install -r requirements.txt
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-### 5. Executar o sistema
+### Executar o sistema
 
-```bash
-python -m src.app
+```powershell
+.\.venv\Scripts\python.exe -m src.app
 ```
 
-### 6. Acessar pelo navegador
+Acesse pelo navegador:
 
 http://127.0.0.1:5000
 
-## Testes automatizados
+O banco SQLite será criado ou atualizado automaticamente na inicialização do sistema.
 
-Para executar os testes:
+## 10. Testes automatizados
 
-```bash
-python -m pytest -v
-```
-
-### Resultados obtidos
+Os testes estão localizados em `tests/test_models.py`.
 
 | Indicador | Resultado |
 |---|---|
-| Total de testes | 8 |
-| Testes aprovados | 8 |
+| Testes iniciais | 8 |
+| Novos testes de prioridade | 6 |
+| Total de testes | 14 |
+| Testes aprovados localmente | 14 |
 | Testes reprovados | 0 |
 | Taxa de aprovação | 100% |
+| Tempo registrado | 0,39 segundos |
 
-## Qualidade de código
+### Executar os testes
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -v
+```
+
+Os testes utilizam um banco temporário para preservar os registros do sistema.
+
+## 11. Qualidade de código
 
 A análise estática é realizada com Flake8.
 
-```bash
-python -m flake8 src tests
+```powershell
+.\.venv\Scripts\python.exe -m flake8 src tests
 ```
 
-Na última verificação local, nenhuma irregularidade foi reportada.
+A última execução local não apresentou erros.
 
-## Integração contínua
+## 12. Integração contínua
 
-O GitHub Actions automatiza as verificações de qualidade do projeto.
+O GitHub Actions automatiza as seguintes atividades:
 
-O workflow realiza:
-
-- Configuração do ambiente Python.
+- Configuração do Python.
 - Instalação das dependências.
 - Análise de código com Flake8.
 - Execução dos testes automatizados com Pytest.
 
-As verificações são executadas em eventos de push e Pull Request.
+O workflow está localizado em `.github/workflows/ci.yml`.
 
-## Segurança de software
+[Acompanhar GitHub Actions](https://github.com/moisessa2002/techflow-task-manager/actions)
 
-O CodeQL foi configurado para identificar possíveis vulnerabilidades no código-fonte.
+## 13. Segurança de software
 
-### Resultados da análise
+O CodeQL foi utilizado para identificar vulnerabilidades no código-fonte.
 
-| Indicador | Resultado |
-|---|---|
-| Alertas identificados inicialmente | 4 |
-| Alertas corrigidos | 4 |
-| Alertas abertos após as correções | 0 |
+Na verificação anterior à mudança de escopo:
 
-### Correções realizadas
+- 4 alertas foram identificados.
+- 4 alertas foram corrigidos.
+- Nenhum dos quatro alertas permaneceu aberto.
+
+As correções incluíram:
 
 - Desativação do modo debug do Flask.
-- Prevenção da exposição de informações por exceções.
-- Definição de permissões no workflow do GitHub Actions.
+- Tratamento seguro das mensagens de exceção.
+- Definição de permissões no GitHub Actions.
 
-## Proteção da branch principal
+## 14. Proteção da branch principal
 
 A branch `main` possui regras de proteção:
 
-- Utilização de Pull Requests.
-- Verificação obrigatória dos testes automatizados.
-- Resolução das conversas antes do merge.
+- Integração por Pull Requests.
+- Verificação obrigatória de qualidade.
+- Resolução de conversas antes do merge.
 - Proteção contra exclusão e force push.
 
-O Pull Request #15 demonstrou o processo de integração de alterações, com cinco verificações aprovadas e integração concluída sem conflitos.
+## 15. Documentação
 
-## Documentação do projeto
+- [Diagramas UML](./docs/diagramas/)
+- [Wiki do projeto](https://github.com/moisessa2002/techflow-task-manager/wiki)
+- [CHANGELOG](./CHANGELOG.md)
+- [Release inicial v1.0.0](https://github.com/moisessa2002/techflow-task-manager/releases/tag/v1.0.0)
+- [Pull Requests](https://github.com/moisessa2002/techflow-task-manager/pulls)
+- [Issues](https://github.com/moisessa2002/techflow-task-manager/issues)
 
-A documentação complementar está disponível na Wiki:
+A Release v1.0.0 representa a versão anterior à implementação dos níveis de prioridade.
 
-- Visão geral do projeto.
-- Backlog do Produto.
-- Planejamento de Sprints.
-- Arquitetura e Diagramas UML.
-- Testes e Controle de Qualidade.
-
-[Acessar Wiki do projeto](https://github.com/moisessa2002/techflow-task-manager/wiki)
-
-## Versionamento
-
-A primeira versão oficial do sistema foi publicada como v1.0.0.
-
-- [Release v1.0.0](https://github.com/moisessa2002/techflow-task-manager/releases/tag/v1.0.0)
-- [Histórico de alterações - CHANGELOG](./CHANGELOG.md)
-- [GitHub Actions](https://github.com/moisessa2002/techflow-task-manager/actions)
-- [Pull Request #15](https://github.com/moisessa2002/techflow-task-manager/pull/15)
-
-## Status do projeto
-
-Sistema funcional, com as principais funcionalidades implementadas, testes automatizados aprovados e documentação publicada.
-
-## Desenvolvedor
+## 16. Desenvolvedor
 
 **Moises Silva Almeida**
 
